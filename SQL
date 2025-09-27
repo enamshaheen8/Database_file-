@@ -1,0 +1,156 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Sep 27, 2025 at 09:29 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `news_system2`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`, `created_at`) VALUES
+(1, 'اخبار رياضية', '2025-09-24 20:19:26'),
+(3, 'اخبار فنية', '2025-09-26 19:45:54'),
+(4, 'اخبار سياسية', '2025-09-26 19:55:38'),
+(5, 'اخبار تعليمية', '2025-09-26 20:05:55');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `news`
+--
+
+CREATE TABLE `news` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `category_id` int(11) NOT NULL,
+  `details` text NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `is_deleted` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `news`
+--
+
+INSERT INTO `news` (`id`, `title`, `category_id`, `details`, `image`, `user_id`, `is_deleted`, `created_at`, `updated_at`) VALUES
+(21, 'لعبة ريال مدريد', 1, 'يُعدّ نادي ريال مدريد (بالإنجليزيّة: Real Madrid) أحد أندية كرة القدم الاحترافيّة في إسبانيا، ويقع مقرّه في العاصمة مدريد، ويرتدي لاعبوه زيّ النادي الرسمي باللون الأبيض بالكامل ولهذا يشتهر النادي بلقب &quot;لوس بلانكوس&quot; أيّ اللون الأبيض في الإسبانيّة، ويُعدّ ريال مدريد من أشهر أندية كرة القدم وأكثرها شعبيةً؛ إذ إنّ له جمهور كبير في إسبانيا وفي جميع دول العالم.', 'C/Users/hp/Decuments/webphoto1758916385_Screenshot 2025-09-26 225125.png', 3, 0, '2025-09-26 19:53:05', '2025-09-26 19:54:22'),
+(22, 'النكبة', 4, 'في سنة 1948، أُجبر ثلاثة أرباع مليون فلسطيني على الرحيل عن أرض وطنهم، بعد طرد غالبيتهم الساحقة من المدن والبلدات والقرى التي احتلها المستوطنون اليهود إما بالترهيب وإما بقوة السلاح. وتفيد بعض التقديرات بأن نحو 280 ألفاً من هؤلاء الفلسطينيين نزحوا إلى الضفة الغربية لـنهر الأردن ، و70 ألفاً إلى الضفة الشرقية لنهر الأردن، و190 ألفاً إلى قطاع غزة ، و100 ألف إلى لبنان ، و75 ألفاً إلى سوريا ، و7 آلاف إلى مصر ، و4 آلاف إلى العراق ، وتوزع الباقون على بلدان عربية أخرى، وكانت وجهة نزوح الفلسطينيين هي الأقرب إلى موقعهم، فعلى سبيل المثال كان معظم الذين نزحوا إلى لبنان من قضاءي عكا وحيفا ، ومعظم الذين نزحوا إلى سوريا من أقضية صفد وطبريا وبيسان ، بينما نزح معظم سكان مدينتَي اللد والرملة إلى الضفة الغربية لنهر الأردن، ونزح معظم سكان مدن الجنوب، مثل أشدود والمجدل وبئر السبع ، إلى قطاع غزة ومدينة الخليل .', 'C/Users/hp/Decuments/webphoto1758916815_Screenshot 2025-09-26 225918.png', 3, 1, '2025-09-26 20:00:15', '2025-09-26 20:00:57'),
+(23, 'براءة اختراع (توماس اديسون)', 5, 'توماس اديسون : كان من المعروف على نطاق واسع في أمريكا من أكبر المخترعين، حتى بعد وفاته في عام 1931. و سجل ما مجموعه 1,093 براءة اختراع في أمريكا (1,084 براءات الاختراع ذي منفعة و 9 تصاميم براءات اختراع). في عام 2003 تجاوزه المخترع  الياباني شومي يامازاكي. في 26 فبراير 2008, يامازاكي تجاوزه المخترع الأسترالي كيا سلفربروك. يامازاكي يتجاوز سلفربروك في عام 2017.', 'C/Users/hp/Decuments/webphoto1758917455_Screenshot 2025-09-26 230812.png', 5, 0, '2025-09-26 20:10:55', '2025-09-26 20:10:55');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `created_at`) VALUES
+(3, 'enam shaheen', 'faresshaheen@gmail.com', '$2y$10$D2dkD/b/oe47tOyQS3ht3OsmkDPL1Yvtww4HscJXaEO3DozaOf.Ta', '2025-09-24 20:37:34'),
+(5, 'nana', 'nanashaheen88@gmail.com', '$2y$10$9lDkIuv.Xp2fiGa42US1lOJOlSen1j8pS5dFvd9KZr6tJjgUjcFhq', '2025-09-26 20:04:00');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `news`
+--
+ALTER TABLE `news`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `category_id` (`category_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `news`
+--
+ALTER TABLE `news`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `news`
+--
+ALTER TABLE `news`
+  ADD CONSTRAINT `news_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`),
+  ADD CONSTRAINT `news_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
